@@ -57,7 +57,7 @@ function realyhd_gh_cards_shortcode( $atts ) {
 		$cached = get_transient( 'realyhd_gh_all_' . $user );
 		if ( false === $cached ) {
 			$resp = wp_remote_get(
-				'https://api.github.com/users/' . $user . '/repos?per_page=100&sort=pushed',
+				'https://api.github.com/users/' . $user . '/repos?per_page=100&sort=pushed&t=' . gmdate( 'YmdHi' ),
 				array( 'headers' => array( 'User-Agent' => 'RealYHD-Blog', 'Accept' => 'application/vnd.github+json' ), 'timeout' => 15 )
 			);
 			$cached = is_wp_error( $resp ) ? array() : json_decode( wp_remote_retrieve_body( $resp ), true );
@@ -84,7 +84,7 @@ function realyhd_gh_cards_shortcode( $atts ) {
 		$data = get_transient( 'realyhd_gh_' . $user . '_' . $repo );
 		if ( false === $data ) {
 			$resp = wp_remote_get(
-				'https://api.github.com/repos/' . $user . '/' . $repo,
+				'https://api.github.com/repos/' . $user . '/' . $repo . '?t=' . gmdate( 'YmdHi' ),
 				array( 'headers' => array( 'User-Agent' => 'RealYHD-Blog', 'Accept' => 'application/vnd.github+json' ), 'timeout' => 15 )
 			);
 			$data = is_wp_error( $resp ) ? null : json_decode( wp_remote_retrieve_body( $resp ), true );
