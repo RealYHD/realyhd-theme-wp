@@ -50,10 +50,25 @@ jobs:
         run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Package and attach theme zip
+      - name: Package and attach theme zips
         run: |
           TAG="$(git describe --tags --abbrev=0)"
-          bash scripts/package-zip.sh "${TAG#v}"
-          gh release upload "$TAG" "realyhd-${TAG#v}.zip" --clobber
+          V="${TAG#v}"
+          bash scripts/package-zip.sh "$V"
+          gh release upload "$TAG" "realyhd-${V}.zip" "realyhd-${V}-flat.zip" --clobber
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Deploy theme via WordPress REST (REST API Extender)
+        run: |
+          TAG="$(git describe --tags --abbrev=0)"
+          V="${TAG#v}"
+          URL="${{ vars.WP_SITE_URL }}/wp-json/raext/theme-manager/v1/install"
+          curl -sf -X POST "$URL" \
+            -u "${{ vars.WP_DEPLOY_USER }}:${{ secrets.WP_DEPLOY_APP_PASSWORD }}" \
+            -H 'Content-Type: application/json' \
+            -d "{\"theme_url\":\"https://github.com/${{ github.repository }}/releases/download/${TAG}/realyhd-${V}-flat.zip\",\"theme_stylesheet\":\"realyhd\",\"theme_slug\":\"realyhd\"}"
+          sleep 3
+          curl -sf "${{ vars.WP_SITE_URL }}/" | grep -q "realyhd/style.css?ver=${V}" \
+            && echo "deploy verified: site serving ver=${V}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

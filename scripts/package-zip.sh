@@ -10,4 +10,11 @@ cp -r style.css theme.json functions.php fonts.css fonts templates parts "$STAGE
 ( cd "$STAGE" && zip -qr "realyhd-${V}.zip" realyhd )
 mv "$STAGE/realyhd-${V}.zip" .
 rm -rf "$STAGE"
-echo "built realyhd-${V}.zip"
+# flat zip: same contents, no wrapping folder (REST API Extender extracts into
+# themes/<slug>/ directly, so the zip root must be the theme files)
+FLAT="$(mktemp -d)"
+mkdir "$FLAT/realyhd"
+cp -r style.css theme.json functions.php fonts.css fonts templates parts "$FLAT/realyhd/"
+( cd "$FLAT/realyhd" && zip -qr "$OLDPWD/realyhd-${V}-flat.zip" . )
+rm -rf "$FLAT"
+echo "built realyhd-${V}.zip and realyhd-${V}-flat.zip"
