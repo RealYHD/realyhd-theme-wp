@@ -12,6 +12,10 @@ template overrides that tighten Twenty Twenty-Five's page-title spacing.
 Copy this directory into `wp-content/themes/` (or clone it there) and activate
 "RealYHD" in the WordPress admin. It requires WordPress 6.7+ and PHP 7.2+.
 
+Each GitHub release also ships `realyhd-<version>.zip`, installable via
+Appearance → Themes → Add New → Upload Theme (the zip root folder is the theme
+slug, which is what WP's installer expects).
+
 Fonts live in `fonts/` (self-hosted variable woff2, SIL Open Font License from
 Google Fonts) and are enqueued by `functions.php`; no external font CDN is
 contacted at runtime.

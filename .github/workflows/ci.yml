@@ -50,3 +50,10 @@ jobs:
         run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Package and attach theme zip
+        run: |
+          TAG="$(git describe --tags --abbrev=0)"
+          bash scripts/package-zip.sh "${TAG#v}"
+          gh release upload "$TAG" "realyhd-${TAG#v}.zip" --clobber
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
