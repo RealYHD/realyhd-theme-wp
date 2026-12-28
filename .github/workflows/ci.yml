@@ -5,6 +5,7 @@ on:
     branches: [master, develop]
   pull_request:
     branches: [master, develop]
+  workflow_dispatch:
 
 jobs:
   test:
@@ -59,16 +60,19 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Deploy theme via WordPress REST (REST API Extender)
+        env:
+          WP_URL: ${{ vars.WP_SITE_URL }}
+          WP_USER: ${{ vars.WP_DEPLOY_USER }}
+          WP_PW: ${{ secrets.WP_DEPLOY_APP_PASSWORD }}
         run: |
           TAG="$(git describe --tags --abbrev=0)"
           V="${TAG#v}"
-          URL="${{ vars.WP_SITE_URL }}/wp-json/raext/theme-manager/v1/install"
-          curl -sf -X POST "$URL" \
-            -u "${{ vars.WP_DEPLOY_USER }}:${{ secrets.WP_DEPLOY_APP_PASSWORD }}" \
+          CODE=$(curl -s -o /tmp/install.json -w '%{http_code}' -X POST "${WP_URL}/wp-json/raext/theme-manager/v1/install" \
+            -u "${WP_USER}:${WP_PW}" \
             -H 'Content-Type: application/json' \
-            -d "{\"theme_url\":\"https://github.com/${{ github.repository }}/releases/download/${TAG}/realyhd-${V}-flat.zip\",\"theme_stylesheet\":\"realyhd\",\"theme_slug\":\"realyhd\"}"
+            -d "{\"theme_url\":\"https://github.com/${{ github.repository }}/releases/download/${TAG}/realyhd-${V}-flat.zip\",\"theme_stylesheet\":\"realyhd\",\"theme_slug\":\"realyhd\"}")
+          echo "install endpoint HTTP $CODE: $(cat /tmp/install.json)"
+          [ "$CODE" = "200" ] && grep -q '"success":true' /tmp/install.json
           sleep 3
-          curl -sf "${{ vars.WP_SITE_URL }}/" | grep -q "realyhd/style.css?ver=${V}" \
+          curl -sf "${WP_URL}/" | grep -q "realyhd/style.css?ver=${V}" \
             && echo "deploy verified: site serving ver=${V}"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
