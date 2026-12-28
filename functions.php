@@ -92,8 +92,8 @@ function realyhd_gh_cards_shortcode( $atts ) {
 		}
 		$name = is_array( $data ) && ! empty( $data['name'] ) ? $data['name'] : $repo;
 		$desc = is_array( $data ) && ! empty( $data['description'] ) ? $data['description'] : '';
-		if ( mb_strlen( $desc ) > 140 ) {
-			$desc = rtrim( mb_substr( $desc, 0, 140 ) ) . '…';
+		if ( mb_strlen( $desc ) > 200 ) {
+			$desc = rtrim( mb_substr( $desc, 0, 200 ) ) . '…';
 		}
 		if ( '' === $desc ) {
 			$desc = 'No description on GitHub yet.';

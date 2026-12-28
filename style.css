@@ -3,7 +3,7 @@ Theme Name: RealYHD
 Description: Child theme of Twenty Twenty-Five for the RealYHD personal blog. Slate/stone neutrals, teal accent, JetBrains Mono for code.
 Author: Harrison Deng
 Template: twentytwentyfive
-Version: 0.2.0
+Version: 0.2.1
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.2
@@ -89,9 +89,9 @@ textarea::placeholder {
 	hyphens: auto;
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 3;
+	-webkit-line-clamp: 4;
 	overflow: hidden;
-	min-height: 4.5em;
+	min-height: 6em;
 }
 .realyhd-gh-meta {
 	font-family: var(--wp--preset--font-family--mono, monospace);
