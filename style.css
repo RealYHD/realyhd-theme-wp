@@ -1,0 +1,120 @@
+/*
+Theme Name: RealYHD
+Description: Child theme of Twenty Twenty-Five for the RealYHD personal blog. Slate/stone neutrals, teal accent, JetBrains Mono for code.
+Author: Harrison Deng
+Template: twentytwentyfive
+Version: 0.1.0
+Requires at least: 6.7
+Tested up to: 7.2
+Requires PHP: 7.2
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: realyhd
+*/
+
+/* JetBrains Mono for code, project names, and CLI output */
+.wp-block-code,
+.wp-block-preformatted,
+code, kbd, samp, pre {
+	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.925em;
+}
+
+/* Content links in the teal accent (TT5 forces currentColor; this wins) */
+.wp-block-post-content a,
+.entry-content a:not(.wp-block-button__link),
+.wp-block-query .wp-block-post-title a {
+	color: var(--wp--preset--color--accent-3);
+}
+
+/* Theme fixes: heading font, list rhythm */
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--wp--preset--font-family--heading, sans-serif);
+}
+ul.wp-block-list {
+	padding-left: 1.6em;
+}
+ul.wp-block-list li {
+	margin: 0.45em 0;
+}
+.wp-block-navigation a[aria-current="page"] {
+	color: var(--wp--preset--color--accent-3);
+	text-decoration: underline;
+}
+body.home .wp-block-navigation a[href="https://realyhd.me/"] {
+	color: var(--wp--preset--color--accent-3);
+	text-decoration: underline;
+}
+input::placeholder,
+textarea::placeholder {
+	color: #64748b;
+	opacity: 1;
+}
+
+/* GitHub project cards (gh_cards shortcode) */
+.realyhd-gh-grid {
+	display: grid;
+	grid-template-columns: repeat(var(--realyhd-gh-cols, 3), minmax(0, 1fr));
+	gap: 16px;
+}
+.realyhd-gh-card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 16px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	background: #fafaf8;
+	text-decoration: none;
+	transition: border-color 0.15s ease;
+}
+.realyhd-gh-card:hover {
+	border-color: var(--wp--preset--color--accent-3, #0f766e);
+}
+.realyhd-gh-name {
+	font-family: var(--wp--preset--font-family--heading, sans-serif);
+	font-weight: 600;
+	color: var(--wp--preset--color--contrast, #1a1d21);
+	overflow-wrap: anywhere;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.realyhd-gh-desc {
+	font-size: 0.9em;
+	line-height: 1.5;
+	color: var(--wp--preset--color--contrast, #1a1d21);
+	opacity: 0.85;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	overflow: hidden;
+	min-height: 4.5em;
+}
+.realyhd-gh-meta {
+	font-family: var(--wp--preset--font-family--mono, monospace);
+	font-size: 0.68em;
+	letter-spacing: 0;
+	color: var(--wp--preset--color--accent-4, #64748b);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+@media (min-width: 782px) and (max-width: 1024px) {
+	.realyhd-gh-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 781px) {
+	.realyhd-gh-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Subtle members-only affordance: quiet badge + soft tint, not a wall */
+.swpm-member-content {
+	border-left: 3px solid var(--wp--preset--color--accent, #2a9d8f);
+	padding-left: 1rem;
+}
