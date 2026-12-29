@@ -57,6 +57,22 @@ textarea::placeholder {
 	grid-template-columns: repeat(var(--realyhd-gh-cols, 3), minmax(0, 1fr));
 	gap: 16px;
 }
+/* Sticky footer: content column grows so the footer sits at the viewport
+   bottom on short pages, and scrolls naturally on long ones. */
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+.wp-site-blocks {
+	flex: 1 0 auto;
+	display: flex;
+	flex-direction: column;
+}
+.wp-site-blocks > main {
+	flex: 1 0 auto;
+}
+
 .realyhd-gh-card {
 	display: flex;
 	flex-direction: column;
