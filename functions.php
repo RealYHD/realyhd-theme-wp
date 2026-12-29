@@ -30,6 +30,24 @@ function realyhd_enqueue_assets() {
 add_action( 'enqueue_block_assets', 'realyhd_enqueue_assets' );
 
 /**
+ * Editor-canvas-only tweaks (appender size). Guarded by is_admin() so the
+ * frontend never loads editor.css; the block editor canvas is an admin
+ * context, so it does.
+ */
+function realyhd_enqueue_editor_assets() {
+	if ( ! is_admin() ) {
+		return;
+	}
+	wp_enqueue_style(
+		'realyhd-editor',
+		get_stylesheet_directory_uri() . '/editor.css',
+		array(),
+		wp_get_theme()->get( 'Version' )
+	);
+}
+add_action( 'enqueue_block_assets', 'realyhd_enqueue_editor_assets' );
+
+/**
  * GitHub project cards, fetched server-side and cached.
  *
  * [gh_cards user="RealYHD" repos="Pergamum,SangerBlaster" cols="3"]
