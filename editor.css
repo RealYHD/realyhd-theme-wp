@@ -1,7 +1,10 @@
 /* Editor-canvas only (enqueued only when is_admin()).
    Core's block appender ("+" ghost button) is 24x24px in WP 7.2 — too
    small to hit reliably. Enlarge it; this does not affect the frontend. */
+/* WP 7.2: the ghost "+" button is .block-editor-inserter__toggle
+   (older versions: .block-editor-button-block-appender). */
+.block-editor-inserter__toggle,
 .block-editor-button-block-appender {
-	width: 32px;
-	height: 32px;
+	width: 32px !important;
+	height: 32px !important;
 }
